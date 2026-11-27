@@ -7,3 +7,20 @@ CREATE TABLE IF NOT EXISTS users (
   password VARCHAR(128) NOT NULL,
   salt VARCHAR(64) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS properties (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  property_name VARCHAR(100) NOT NULL,
+  address VARCHAR(255) NOT NULL,
+  property_type VARCHAR(50) NOT NULL,
+  purchase_price DECIMAL(12,2) NOT NULL,
+  current_value DECIMAL(12,2) NOT NULL,
+  monthly_rent DECIMAL(10,2) NOT NULL,
+  monthly_expenses DECIMAL(10,2) NOT NULL,
+  occupancy_status VARCHAR(30) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_properties_user
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    ON DELETE CASCADE
+);

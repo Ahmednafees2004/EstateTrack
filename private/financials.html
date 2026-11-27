@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Financials | EstateTrack</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <!-- Authenticated navigation -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand brand-light dashboard-brand" href="/dashboard">
+        <span class="brand-mark">ET</span>
+        <span>EstateTrack</span>
+      </a>
+      <nav class="dashboard-nav" aria-label="Account navigation">
+        <a href="/dashboard"><span aria-hidden="true">▦</span>Dashboard</a>
+        <a href="/properties"><span aria-hidden="true">⌂</span>Properties</a>
+        <a class="active" href="/financials"><span aria-hidden="true">↗</span>Financials</a>
+        <a href="/profile"><span aria-hidden="true">○</span>Profile</a>
+      </nav>
+      <form class="sidebar-logout" action="/logout" method="POST">
+        <button type="submit">Log out</button>
+      </form>
+    </aside>
+
+    <!-- Portfolio financial analysis -->
+    <main class="dashboard-main">
+      <header class="dashboard-header financials-header">
+        <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <span class="sr-only">Open dashboard navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <p class="eyebrow">Portfolio performance</p>
+          <h1>Financials</h1>
+          <p>Understand the combined financial position of your real estate portfolio.</p>
+        </div>
+        <a class="dashboard-return" href="/properties">Manage properties →</a>
+      </header>
+
+      <p class="property-message property-message-error" data-financial-message role="alert"></p>
+      <p class="property-loading" data-financial-loading>Calculating your portfolio...</p>
+
+      <section class="property-empty" data-financial-empty hidden aria-labelledby="financial-empty-heading">
+        <span class="empty-icon" aria-hidden="true">↗</span>
+        <div>
+          <p class="eyebrow">No financial data yet</p>
+          <h2 id="financial-empty-heading">Add a property to build your financial summary.</h2>
+          <p>EstateTrack will calculate portfolio performance from the property values you enter.</p>
+          <a class="button button-small" href="/properties/add">Add your first property</a>
+        </div>
+      </section>
+
+      <div data-financial-content hidden>
+        <!-- Main portfolio totals -->
+        <section aria-labelledby="financial-summary-heading">
+          <div class="dashboard-section-heading">
+            <div>
+              <p class="eyebrow">At a glance</p>
+              <h2 id="financial-summary-heading">Portfolio summary</h2>
+            </div>
+          </div>
+          <div class="summary-grid financial-summary-grid">
+            <article class="summary-card"><span>Total properties</span><strong data-financial-field="totalProperties">0</strong><small>Properties included</small></article>
+            <article class="summary-card"><span>Portfolio value</span><strong data-financial-field="currentValue">$0.00</strong><small>Total current value</small></article>
+            <article class="summary-card"><span>Monthly rental income</span><strong data-financial-field="monthlyRent">$0.00</strong><small>Recorded monthly rent</small></article>
+            <article class="summary-card"><span>Monthly cash flow</span><strong data-financial-field="monthlyCashFlow">$0.00</strong><small>Income minus expenses</small></article>
+          </div>
+        </section>
+
+        <!-- Detailed financial measures -->
+        <section class="financial-detail-grid" aria-label="Detailed portfolio calculations">
+          <article class="financial-panel">
+            <p class="eyebrow">Income and expenses</p>
+            <h2>Monthly breakdown</h2>
+            <dl>
+              <div><dt>Rental income</dt><dd data-financial-field="monthlyRent">$0.00</dd></div>
+              <div><dt>Property expenses</dt><dd data-financial-field="monthlyExpenses">$0.00</dd></div>
+              <div class="financial-total"><dt>Monthly cash flow</dt><dd data-financial-field="monthlyCashFlow">$0.00</dd></div>
+            </dl>
+          </article>
+          <article class="financial-panel">
+            <p class="eyebrow">Cash flow projection</p>
+            <h2>Current outlook</h2>
+            <dl>
+              <div><dt>Monthly cash flow</dt><dd data-financial-field="monthlyCashFlow">$0.00</dd></div>
+              <div class="financial-total"><dt>Annual projected cash flow</dt><dd data-financial-field="annualCashFlow">$0.00</dd></div>
+            </dl>
+          </article>
+          <article class="financial-panel">
+            <p class="eyebrow">Portfolio appreciation</p>
+            <h2>Value change</h2>
+            <dl>
+              <div><dt>Total purchase price</dt><dd data-financial-field="totalPurchasePrice">$0.00</dd></div>
+              <div><dt>Current portfolio value</dt><dd data-financial-field="currentValue">$0.00</dd></div>
+              <div><dt>Total appreciation</dt><dd data-financial-field="appreciation">$0.00</dd></div>
+              <div class="financial-total"><dt>Appreciation percentage</dt><dd data-financial-field="appreciationPercentage">N/A</dd></div>
+            </dl>
+          </article>
+          <article class="financial-panel">
+            <p class="eyebrow">Portfolio occupancy</p>
+            <h2>Current status</h2>
+            <dl>
+              <div><dt>Occupied properties</dt><dd data-financial-field="occupiedProperties">0 of 0</dd></div>
+              <div class="financial-total"><dt>Occupancy rate</dt><dd data-financial-field="occupancyRate">N/A</dd></div>
+            </dl>
+          </article>
+        </section>
+
+        <!-- Interactive financial charts -->
+        <section class="financial-charts" aria-labelledby="financial-charts-heading">
+          <div class="dashboard-section-heading">
+            <div>
+              <p class="eyebrow">Visual comparison</p>
+              <h2 id="financial-charts-heading">Portfolio charts</h2>
+            </div>
+          </div>
+          <div class="chart-grid">
+            <article class="chart-card">
+              <h3>Monthly income versus expenses</h3>
+              <p>Recorded rental income and monthly expenses by property.</p>
+              <div class="chart-container">
+                <canvas id="income-expense-chart" role="img" aria-label="Grouped bar chart comparing monthly rental income and expenses for each property.">Monthly property income and expense chart.</canvas>
+              </div>
+            </article>
+            <article class="chart-card">
+              <h3>Purchase price versus current value</h3>
+              <p>Original investment compared with each property's current value.</p>
+              <div class="chart-container">
+                <canvas id="property-value-chart" role="img" aria-label="Grouped bar chart comparing purchase price and current value for each property.">Property purchase price and current value chart.</canvas>
+              </div>
+            </article>
+            <article class="chart-card chart-card-occupancy">
+              <h3>Portfolio occupancy</h3>
+              <p>Property count grouped by current occupancy status.</p>
+              <div class="chart-container chart-container-small">
+                <canvas id="occupancy-chart" role="img" aria-label="Doughnut chart showing property counts by occupancy status.">Portfolio occupancy chart.</canvas>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Individual property results -->
+        <section class="property-performance" aria-labelledby="property-performance-heading">
+          <div class="dashboard-section-heading">
+            <div>
+              <p class="eyebrow">Property performance</p>
+              <h2 id="property-performance-heading">Property-by-property view</h2>
+            </div>
+          </div>
+          <div class="performance-list" data-performance-list></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/vendor/chart.umd.min.js"></script>
+  <script src="/js/financial-calculations.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/financials-page.js"></script>
+</body>
+</html>

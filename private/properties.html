@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Properties | EstateTrack</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dashboard-page" data-property-page="list">
+  <div class="dashboard-layout">
+    <!-- Authenticated navigation -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand brand-light dashboard-brand" href="/dashboard">
+        <span class="brand-mark">ET</span>
+        <span>EstateTrack</span>
+      </a>
+      <nav class="dashboard-nav" aria-label="Account navigation">
+        <a href="/dashboard"><span aria-hidden="true">▦</span>Dashboard</a>
+        <a class="active" href="/properties"><span aria-hidden="true">⌂</span>Properties</a>
+        <a href="/financials"><span aria-hidden="true">↗</span>Financials</a>
+        <a href="/profile"><span aria-hidden="true">○</span>Profile</a>
+      </nav>
+      <form class="sidebar-logout" action="/logout" method="POST">
+        <button type="submit">Log out</button>
+      </form>
+    </aside>
+
+    <!-- Property list -->
+    <main class="dashboard-main">
+      <header class="dashboard-header properties-header">
+        <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <span class="sr-only">Open dashboard navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <p class="eyebrow">Portfolio management</p>
+          <h1>Your properties</h1>
+          <p>Keep the essential details for every real estate investment organized.</p>
+        </div>
+        <a class="button property-add-button" href="/properties/add">Add Property</a>
+      </header>
+
+      <p class="property-message" data-property-message role="status"></p>
+      <p class="property-loading" data-property-loading>Loading your properties...</p>
+
+      <!-- Client-side search, filters and sorting -->
+      <section class="property-tools" data-property-tools aria-label="Property search and filters">
+        <div class="property-search">
+          <label for="property-search">Search properties</label>
+          <input type="search" id="property-search" data-property-search placeholder="Search by name or address">
+        </div>
+        <div class="property-tool-field">
+          <label for="property-type-filter">Property type</label>
+          <select id="property-type-filter" data-type-filter>
+            <option value="">All Types</option>
+            <option value="Single-Family">Single-Family</option>
+            <option value="Multi-Family">Multi-Family</option>
+            <option value="Condo">Condo</option>
+            <option value="Townhouse">Townhouse</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="property-tool-field">
+          <label for="occupancy-filter">Occupancy</label>
+          <select id="occupancy-filter" data-occupancy-filter>
+            <option value="">All Statuses</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Vacant">Vacant</option>
+            <option value="Under Renovation">Under Renovation</option>
+          </select>
+        </div>
+        <div class="property-tool-field">
+          <label for="property-sort">Sort by</label>
+          <select id="property-sort" data-property-sort>
+            <option value="default">Default order</option>
+            <option value="name">Property name A–Z</option>
+            <option value="value-high">Highest current value</option>
+            <option value="value-low">Lowest current value</option>
+            <option value="rent-high">Highest monthly rent</option>
+            <option value="rent-low">Lowest monthly rent</option>
+          </select>
+        </div>
+        <button class="clear-filters" type="button" data-clear-filters>Clear Filters</button>
+      </section>
+
+      <div class="property-results-summary">
+        <span data-property-count>0 properties</span>
+      </div>
+
+      <section class="property-empty" data-property-empty hidden aria-labelledby="property-empty-heading">
+        <span class="empty-icon" aria-hidden="true">⌂</span>
+        <div>
+          <p class="eyebrow">Start your portfolio</p>
+          <h2 id="property-empty-heading">No properties have been added yet.</h2>
+          <p>Add your first property to begin building your EstateTrack portfolio.</p>
+          <a class="button button-small" href="/properties/add">Add your first property</a>
+        </div>
+      </section>
+
+      <section class="property-no-results" data-property-no-results hidden>
+        <h2>No matching properties found.</h2>
+        <p>Try changing your search or filters to see more results.</p>
+      </section>
+
+      <section class="property-grid" data-property-list aria-label="Saved properties"></section>
+    </main>
+  </div>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/property-list-tools.js"></script>
+  <script src="/js/properties.js"></script>
+</body>
+</html>

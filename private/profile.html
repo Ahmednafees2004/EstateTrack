@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Profile | EstateTrack</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <!-- Authenticated navigation -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand brand-light dashboard-brand" href="/dashboard">
+        <span class="brand-mark">ET</span>
+        <span>EstateTrack</span>
+      </a>
+
+      <nav class="dashboard-nav" aria-label="Account navigation">
+        <a href="/dashboard"><span aria-hidden="true">▦</span>Dashboard</a>
+        <a href="/properties"><span aria-hidden="true">⌂</span>Properties</a>
+        <a href="/financials"><span aria-hidden="true">↗</span>Financials</a>
+        <a class="active" href="/profile"><span aria-hidden="true">○</span>Profile</a>
+      </nav>
+
+      <form class="sidebar-logout" action="/logout" method="POST">
+        <button type="submit">Log out</button>
+      </form>
+    </aside>
+
+    <!-- Read-only account details -->
+    <main class="dashboard-main">
+      <header class="dashboard-header profile-header">
+        <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <span class="sr-only">Open dashboard navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <p class="eyebrow">Account details</p>
+          <h1>Your profile</h1>
+          <p>Review the account information connected to EstateTrack.</p>
+        </div>
+        <a class="dashboard-return" href="/dashboard">← Back to dashboard</a>
+      </header>
+
+      <p class="account-message" data-account-message role="status"></p>
+
+      <section class="profile-card" aria-labelledby="profile-heading">
+        <div class="profile-identity">
+          <span class="profile-initial" data-user-initial>U</span>
+          <div>
+            <p class="eyebrow">EstateTrack member</p>
+            <h2 id="profile-heading" data-user-field="username">Loading account...</h2>
+          </div>
+        </div>
+
+        <dl class="profile-details">
+          <div>
+            <dt>Username</dt>
+            <dd data-user-field="username">Loading...</dd>
+          </div>
+          <div>
+            <dt>Email address</dt>
+            <dd data-user-field="email">Loading...</dd>
+          </div>
+          <div>
+            <dt>Account access</dt>
+            <dd>Active</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </div>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Edit Property | EstateTrack</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dashboard-page" data-property-page="edit">
+  <div class="dashboard-layout">
+    <!-- Authenticated navigation -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand brand-light dashboard-brand" href="/dashboard"><span class="brand-mark">ET</span><span>EstateTrack</span></a>
+      <nav class="dashboard-nav" aria-label="Account navigation">
+        <a href="/dashboard"><span aria-hidden="true">▦</span>Dashboard</a>
+        <a class="active" href="/properties"><span aria-hidden="true">⌂</span>Properties</a>
+        <a href="/financials"><span aria-hidden="true">↗</span>Financials</a>
+        <a href="/profile"><span aria-hidden="true">○</span>Profile</a>
+      </nav>
+      <form class="sidebar-logout" action="/logout" method="POST"><button type="submit">Log out</button></form>
+    </aside>
+
+    <!-- Edit property form -->
+    <main class="dashboard-main">
+      <header class="dashboard-header property-form-header">
+        <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <span class="sr-only">Open dashboard navigation</span><span></span><span></span><span></span>
+        </button>
+        <div>
+          <p class="eyebrow">Portfolio management</p>
+          <h1>Edit property</h1>
+          <p>Update the saved details for this investment.</p>
+        </div>
+        <a class="dashboard-return" href="/properties">← Back to properties</a>
+      </header>
+
+      <section class="property-form-card">
+        <p class="property-message property-message-error" data-form-message role="alert"></p>
+        <form class="property-form" data-property-form hidden>
+          <div class="form-section-heading"><span>01</span><div><h2>Property details</h2><p>Update the basic information for this investment.</p></div></div>
+          <div class="property-form-grid">
+            <div class="form-group form-group-wide"><label for="property_name">Property name</label><input id="property_name" name="property_name" maxlength="100" required></div>
+            <div class="form-group form-group-wide"><label for="address">Address</label><input id="address" name="address" maxlength="255" required></div>
+            <div class="form-group"><label for="property_type">Property type</label><select id="property_type" name="property_type" required><option value="Single-Family">Single-Family</option><option value="Multi-Family">Multi-Family</option><option value="Condo">Condo</option><option value="Townhouse">Townhouse</option><option value="Other">Other</option></select></div>
+            <div class="form-group"><label for="occupancy_status">Occupancy status</label><select id="occupancy_status" name="occupancy_status" required><option value="Occupied">Occupied</option><option value="Vacant">Vacant</option><option value="Under Renovation">Under Renovation</option></select></div>
+          </div>
+
+          <div class="form-section-heading"><span>02</span><div><h2>Financial details</h2><p>Update the current financial values for this property.</p></div></div>
+          <div class="property-form-grid">
+            <div class="form-group"><label for="purchase_price">Purchase price</label><input type="number" id="purchase_price" name="purchase_price" min="0" max="9999999999.99" step="0.01" required></div>
+            <div class="form-group"><label for="current_value">Current value</label><input type="number" id="current_value" name="current_value" min="0" max="9999999999.99" step="0.01" required></div>
+            <div class="form-group"><label for="monthly_rent">Monthly rent</label><input type="number" id="monthly_rent" name="monthly_rent" min="0" max="99999999.99" step="0.01" required></div>
+            <div class="form-group"><label for="monthly_expenses">Monthly expenses</label><input type="number" id="monthly_expenses" name="monthly_expenses" min="0" max="99999999.99" step="0.01" required></div>
+          </div>
+
+          <div class="property-form-actions">
+            <button class="button" type="submit">Save Changes</button>
+            <a class="button button-secondary" href="/properties">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/properties.js"></script>
+</body>
+</html>

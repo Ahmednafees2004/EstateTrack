@@ -1,13 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>EstateTrack Registration</title></head>
-<body>
-<h2>Register for EstateTrack</h2>
-<form action="/register" method="POST">
-<label for="username">Username</label><br><input id="username" name="username" required><br><br>
-<label for="email">Email</label><br><input type="email" id="email" name="email" required><br><br>
-<label for="password">Password</label><br><input type="password" id="password" name="password" required><br><br>
-<button type="submit">Register</button>
-</form>
-<p>Already registered? <a href="login.html">Login here</a></p>
-</body></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your EstateTrack portfolio management account.">
+  <title>Register | EstateTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page register-page">
+  <!-- Shared public navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="EstateTrack home">
+        <span class="brand-mark">ET</span>
+        <span>EstateTrack</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Open navigation</span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Log in</a>
+        <a class="button button-small" href="register.html">Get started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <!-- Brand image panel -->
+    <section class="auth-visual" aria-label="Modern residential architecture">
+      <div class="auth-visual-content">
+        <p class="eyebrow light">Build with clarity</p>
+        <h1>A stronger portfolio starts with a better foundation.</h1>
+        <p>Create your account and begin bringing your real estate information into focus.</p>
+      </div>
+    </section>
+
+    <!-- Registration form -->
+    <section class="auth-panel">
+      <div class="auth-form-wrap">
+        <p class="eyebrow">Create your account</p>
+        <h2>Start using EstateTrack</h2>
+        <div data-register-form-content>
+          <p class="form-intro">Set up your secure account in a few simple steps.</p>
+          <div class="auth-message auth-message-error" data-auth-message hidden role="alert"></div>
+          <form action="/register" method="POST" class="auth-form">
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" autocomplete="username" maxlength="50" required placeholder="Choose a username">
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-field">
+                <input type="password" id="password" name="password" autocomplete="new-password" required placeholder="Create a password">
+                <button type="button" class="password-toggle" data-password-toggle="password" aria-label="Show password">Show</button>
+              </div>
+              <small>Use a password that is difficult for others to guess.</small>
+            </div>
+            <button class="button button-full" type="submit">Create account</button>
+          </form>
+          <p class="form-switch">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+
+        <div class="auth-success" data-register-success hidden role="status">
+          <span class="auth-success-icon" aria-hidden="true">✓</span>
+          <h3>Registration complete</h3>
+          <p>Your EstateTrack account has been created successfully. You can now continue to the login page.</p>
+          <a class="button button-full" href="login.html">Continue to Login</a>
+        </div>
+        <a class="back-link" href="index.html">← Back to homepage</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

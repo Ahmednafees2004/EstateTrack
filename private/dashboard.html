@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard | EstateTrack</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <!-- Authenticated navigation -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand brand-light dashboard-brand" href="/dashboard">
+        <span class="brand-mark">ET</span>
+        <span>EstateTrack</span>
+      </a>
+
+      <nav class="dashboard-nav" aria-label="Account navigation">
+        <a class="active" href="/dashboard">
+          <span aria-hidden="true">▦</span>
+          Dashboard
+        </a>
+        <a href="/properties">
+          <span aria-hidden="true">⌂</span>
+          Properties
+        </a>
+        <a href="/financials">
+          <span aria-hidden="true">↗</span>
+          Financials
+        </a>
+        <a href="/profile">
+          <span aria-hidden="true">○</span>
+          Profile
+        </a>
+      </nav>
+
+      <form class="sidebar-logout" action="/logout" method="POST">
+        <button type="submit">Log out</button>
+      </form>
+    </aside>
+
+    <!-- Dashboard content -->
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar">
+          <span class="sr-only">Open dashboard navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <p class="eyebrow">Portfolio overview</p>
+          <h1>Welcome, <span data-user-field="username">Investor</span>.</h1>
+          <p>Here is a clear view of your EstateTrack portfolio today.</p>
+        </div>
+        <a class="profile-shortcut" href="/profile" aria-label="View your profile">
+          <span data-user-initial>U</span>
+        </a>
+      </header>
+
+      <p class="account-message" data-account-message role="status"></p>
+
+      <section data-dashboard-summary aria-labelledby="summary-heading">
+        <div class="dashboard-section-heading">
+          <div>
+            <p class="eyebrow">At a glance</p>
+            <h2 id="summary-heading">Portfolio summary</h2>
+          </div>
+          <a class="summary-note summary-link" href="/financials">View full financials →</a>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span>Total properties</span>
+            <strong data-financial-field="totalProperties">0</strong>
+            <small>Properties being tracked</small>
+          </article>
+          <article class="summary-card">
+            <span>Portfolio value</span>
+            <strong data-financial-field="currentValue">$0.00</strong>
+            <small>Combined property value</small>
+          </article>
+          <article class="summary-card">
+            <span>Monthly rental income</span>
+            <strong data-financial-field="monthlyRent">$0.00</strong>
+            <small>Gross monthly income</small>
+          </article>
+          <article class="summary-card">
+            <span>Monthly cash flow</span>
+            <strong data-financial-field="monthlyCashFlow">$0.00</strong>
+            <small>Income after expenses</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="empty-state" data-dashboard-empty aria-labelledby="empty-heading">
+        <span class="empty-icon" aria-hidden="true">⌂</span>
+        <div>
+          <p class="eyebrow">Your portfolio starts here</p>
+          <h2 id="empty-heading">No properties have been added yet.</h2>
+          <p>Add and manage your real estate holdings from the Properties section.</p>
+          <a class="button button-small empty-state-action" href="/properties/add">Add your first property</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/financial-calculations.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
